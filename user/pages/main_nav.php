@@ -1,7 +1,7 @@
 <?php
-require_once('../const/head_extras.php');
 require_once('../const/modules.php');
 $current_page = $_GET['page'] ?? 'dashboard';
+$notifications = $notifications ?? 0;
 $show_insurance = module_allowed('policies', $level) || module_allowed('applications', $level);
 $show_tickets = module_allowed('tickets', $level);
 ?>
@@ -182,4 +182,5 @@ Menu
 </li>
 <?php } ?>
 </ul>
+</div>
 </div>

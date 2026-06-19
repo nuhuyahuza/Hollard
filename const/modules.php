@@ -144,7 +144,7 @@ function module_allowed($module_key, $level)
 
 function page_allowed($page, $level)
 {
-    if (in_array($page, ['profile', 'notifications'], true)) {
+    if (in_array($page, ['profile', 'notifications', 'dashboard'], true)) {
         return true;
     }
 

@@ -27,14 +27,13 @@ return $number;
 <base href="../">
 <link rel="shortcut icon" href="assets/media/favicons/favicon.ico">
 <link rel="stylesheet" id="css-main" href="assets/css/dashmix.min-5.4.css">
+<?php require_once('../const/head_extras.php'); ?>
 <link type="text/css" rel="stylesheet" href="assets/loader/waitMe.css">
 <?php if (Theme !== "") { print '<link rel="stylesheet" id="css-theme" href="assets/css/themes/'.Theme.'">'; } ?>
 </head>
 <body>
 <div id="page-container" class="<?php echo Header; ?> <?php echo PageHeader; ?> <?php echo Header; ?> <?php echo MainContent; ?>">
 <?php require_once('pages/main_nav.php'); ?>
-</div>
-</div>
 <div class="content">
 <div class="alert alert-info d-flex align-items-center" role="alert">
 <div class="flex-shrink-0">
@@ -170,6 +169,7 @@ echo "Good evening ".$fname."";
 </div>
 </div>
 </a>
+</div>
 </div>
 </div>
 </div>

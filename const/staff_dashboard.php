@@ -1,8 +1,11 @@
 <?php
+$notifications = 0;
+$policy_holders = 0;
 $pending_policy_holders = 0;
 $active_policy_holders = 0;
 $denied_policy_holders = 0;
-
+$tickets = 0;
+$pending_tickets = 0;
 $active_tickets = 0;
 $closed_tickets = 0;
 
@@ -56,6 +59,6 @@ break;
 }
 }catch(PDOException $e)
 {
-echo "Connection failed: " . $e->getMessage();
+// Leave counts at zero if the dashboard queries fail.
 }
 ?>

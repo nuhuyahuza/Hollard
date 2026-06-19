@@ -12,14 +12,13 @@
 <link rel="stylesheet" href="assets/js/plugins/datatables-bs5/css/dataTables.bootstrap5.min.css">
 <link rel="stylesheet" href="assets/js/plugins/datatables-buttons-bs5/css/buttons.bootstrap5.min.css">
 <link rel="stylesheet" href="assets/js/plugins/datatables-responsive-bs5/css/responsive.bootstrap5.min.css">
+<?php require_once('../const/head_extras.php'); ?>
 <link type="text/css" rel="stylesheet" href="assets/loader/waitMe.css">
 <?php if (Theme !== "") { print '<link rel="stylesheet" id="css-theme" href="assets/css/themes/'.Theme.'">'; } ?>
 </head>
 <body>
 <div id="page-container" class="<?php echo Header; ?> <?php echo PageHeader; ?> <?php echo Header; ?> <?php echo MainContent; ?>">
 <?php require_once('pages/main_nav.php'); ?>
-</div>
-</div>
 <div class="content">
 <?php require_once('../const/check-reply.php'); ?>
 
@@ -114,6 +113,7 @@ Changing your sign in password is an easy way to keep your account secure.
 </div>
 </div>
 </form>
+</div>
 </div>
 </div>
 </div>

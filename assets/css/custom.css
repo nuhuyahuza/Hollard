@@ -520,14 +520,21 @@ h1, h2, h3, h4, h5, h6,
   border-color: var(--hollard-teal);
 }
 
-/* Content area */
-#main-container .content {
+/* Content area – page body only, not nav strip (.content.py-3) */
+#main-container .content:not(.py-3) {
   background: var(--hollard-surface);
   min-height: calc(100vh - 120px);
 }
 
+#main-container .bg-body-extra-light .content.py-3 {
+  min-height: auto;
+  padding-top: 0.75rem;
+  padding-bottom: 0.75rem;
+  background: #fff;
+}
+
 .bg-body-extra-light {
-  background: var(--hollard-surface) !important;
+  background: #fff !important;
 }
 
 /* Tab styling in settings */

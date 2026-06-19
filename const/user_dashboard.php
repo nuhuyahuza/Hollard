@@ -1,4 +1,14 @@
 <?php
+$notifications = 0;
+$policy_holders = 0;
+$pending_policy_holders = 0;
+$active_policy_holders = 0;
+$denied_policy_holders = 0;
+$tickets = 0;
+$pending_tickets = 0;
+$active_tickets = 0;
+$closed_tickets = 0;
+
 try {
 $conn = new PDO('mysql:host='.DBHost.';dbname='.DBName.';charset='.DBCharset.';collation='.DBCollation.';prefix='.DBPrefix.'', DBUser, DBPass);
 $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
@@ -7,23 +17,6 @@ $stmt = $conn->prepare("SELECT * FROM tbl_notifications WHERE user = ? AND statu
 $stmt->execute([$account_id]);
 $result = $stmt->fetchAll();
 $notifications = count($result);
-
-}catch(PDOException $e)
-{
-echo "Connection failed: " . $e->getMessage();
-}
-
-$pending_policy_holders = 0;
-$active_policy_holders = 0;
-$denied_policy_holders = 0;
-
-$pending_tickets = 0;
-$active_tickets = 0;
-$closed_tickets = 0;
-
-try {
-$conn = new PDO('mysql:host='.DBHost.';dbname='.DBName.';charset='.DBCharset.';collation='.DBCollation.';prefix='.DBPrefix.'', DBUser, DBPass);
-$conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
 $stmt = $conn->prepare("SELECT * FROM tbl_policy_applications WHERE member_id = ?");
 $stmt->execute([$account_id]);
@@ -45,7 +38,6 @@ $denied_policy_holders++;
 break;
 }
 }
-
 
 $stmt = $conn->prepare("SELECT * FROM tbl_tickets WHERE member_id = ?");
 $stmt->execute([$account_id]);
@@ -69,6 +61,6 @@ break;
 }
 }catch(PDOException $e)
 {
-echo "Connection failed: " . $e->getMessage();
+// Leave counts at zero if the dashboard queries fail.
 }
 ?>

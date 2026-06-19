@@ -34,8 +34,8 @@ header("location:../?page=onboard");
 exit;
 }
 
-$stmt = $conn->prepare("INSERT INTO tbl_users (id, first_name, last_name, gender, phone, city, street, email, login) VALUES (?,?,?,?,?,?,?,?,?)");
-$stmt->execute([$id, $fname, $lname, $gender, $phone, $city, $street, $email, $pass]);
+$stmt = $conn->prepare("INSERT INTO tbl_users (id, first_name, last_name, gender, phone, city, street, email, login, level, status) VALUES (?,?,?,?,?,?,?,?,?,?,?)");
+$stmt->execute([$id, $fname, $lname, $gender, $phone, $city, $street, $email, $pass, '2', '1']);
 $_SESSION['reply'] = array(array("success", "Account created successfully. You can now sign in."));
 header("location:../?page=login");
 exit;
