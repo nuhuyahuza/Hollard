@@ -33,94 +33,129 @@ header("location:user?page=dashboard");
 <link rel="stylesheet" href="assets/css/custom.css">
 </head>
 <body>
-<div id="page-container">
+<div id="page-container" class="hollard-auth-split">
 <main id="main-container">
-<div class="bg-image">
-<div class="row g-0 justify-content-center bg-primary-dark-op">
-<div class="hero-static col-md-6 d-flex align-items-center bg-body-extra-light">
-<div class="p-3 w-100">
-<div class="mb-3 text-center">
-<img style="height:70px; object-fit: cover !important; margin-bottom:20px;" src="assets/media/logo/<?php echo WBLogo; ?>" alt=""><br>
-<a class="link-fx fw-bold fs-2" href="./">
-<span class="text-primary"><?php echo WBName; ?></span>
-</a>
-<p class="text-uppercase fw-bold fs-sm text-muted">Ghana Insurance Management System</p>
+<div class="hollard-auth-mobile-brand d-lg-none">
+<img src="assets/media/logo/<?php echo WBLogo; ?>" alt="<?php echo htmlspecialchars(WBName); ?>">
+<p><?php echo htmlspecialchars(WBName); ?> &mdash; Ghana Insurance Management System</p>
 </div>
-
-<div class="row g-0 justify-content-center">
-<div class="col-sm-8 col-xl-6">
+<div class="row g-0">
+<div class="col-lg-5 d-none d-lg-flex hollard-auth-brand">
+<div class="brand-content">
+<img class="brand-logo" src="assets/media/logo/<?php echo WBLogo; ?>" alt="<?php echo htmlspecialchars(WBName); ?>">
+<h1>Create your client account</h1>
+<p class="brand-lead">Join <?php echo htmlspecialchars(WBName); ?> to apply for cover, track policies, and manage claims from one secure portal.</p>
+<ul class="hollard-auth-trust-list">
+<li>
+<span class="trust-icon"><i class="fa fa-shield-alt"></i></span>
+<span>Licensed by the National Insurance Commission (NIC), Ghana</span>
+</li>
+<li>
+<span class="trust-icon"><i class="fa fa-lock"></i></span>
+<span>Your data is protected with secure, encrypted access</span>
+</li>
+<li>
+<span class="trust-icon"><i class="fa fa-file-contract"></i></span>
+<span>Apply for motor, life, health, and property insurance online</span>
+</li>
+</ul>
+</div>
+</div>
+<div class="col-lg-7 hollard-auth-form-panel">
+<div class="hollard-auth-card">
+<h2 class="auth-card-title">Create Account</h2>
+<p class="auth-card-subtitle">Fill in your details below to get started.</p>
 <?php require_once('const/check-reply.php'); ?>
-<form id="app_frm" method="POST" autocomplete="OFF" action="core/new_account">
-<div class="mb-2">
-<div class="input-group input-group-lg">
-<input type="text" class="form-control form-control-alt"  required name="fname" placeholder="Enter your first name">
+<form id="app_frm" method="POST" autocomplete="off" action="core/new_account">
+
+<p class="hollard-form-section">Personal Details</p>
+<div class="row g-3 mb-1">
+<div class="col-md-6">
+<label class="form-label" for="fname">First Name</label>
+<div class="input-group">
+<input type="text" class="form-control" id="fname" required name="fname" placeholder="First name">
+<span class="input-group-text"><i class="fa fa-user"></i></span>
 </div>
 </div>
-<div class="mb-2">
-<div class="input-group input-group-lg">
-<input type="text" class="form-control form-control-alt"  required name="lname" placeholder="Enter your last name">
+<div class="col-md-6">
+<label class="form-label" for="lname">Last Name</label>
+<div class="input-group">
+<input type="text" class="form-control" id="lname" required name="lname" placeholder="Last name">
+<span class="input-group-text"><i class="fa fa-user"></i></span>
 </div>
 </div>
-<div class="mb-2">
-<div class="input-group input-group-lg">
-<select name="gender" required class="form-control form-control-alt">
+</div>
+<div class="mb-3">
+<label class="form-label" for="gender">Gender</label>
+<div class="input-group">
+<select name="gender" id="gender" required class="form-select">
 <option selected disabled value="">Choose your gender</option>
 <option value="Male">Male</option>
 <option value="Female">Female</option>
 </select>
+<span class="input-group-text"><i class="fa fa-venus-mars"></i></span>
 </div>
 </div>
-<div class="mb-2">
-<div class="input-group input-group-lg">
-<input type="text" class="form-control form-control-alt"  required name="phone" placeholder="Enter your mobile number">
+
+<p class="hollard-form-section">Contact Information</p>
+<div class="mb-3">
+<label class="form-label" for="phone">Mobile Number</label>
+<div class="input-group">
+<input type="tel" class="form-control" id="phone" required name="phone" placeholder="e.g. 024 000 0000">
+<span class="input-group-text"><i class="fa fa-phone"></i></span>
 </div>
 </div>
-<div class="mb-2">
-<div class="input-group input-group-lg">
-<input type="text" class="form-control form-control-alt"  required name="city" placeholder="Enter your city">
+<div class="mb-3">
+<label class="form-label" for="city">City</label>
+<div class="input-group">
+<input type="text" class="form-control" id="city" required name="city" placeholder="Your city">
+<span class="input-group-text"><i class="fa fa-map-marker-alt"></i></span>
 </div>
 </div>
-<div class="mb-2">
-<div class="input-group input-group-lg">
-<input type="text" class="form-control form-control-alt"  required name="street" placeholder="Enter your street">
+<div class="mb-3">
+<label class="form-label" for="street">Street Address</label>
+<div class="input-group">
+<input type="text" class="form-control" id="street" required name="street" placeholder="Street or area">
+<span class="input-group-text"><i class="fa fa-road"></i></span>
 </div>
 </div>
-<div class="mb-2">
-<div class="input-group input-group-lg">
-<input type="email" class="form-control form-control-alt"  required name="email" placeholder="Enter your email">
+
+<p class="hollard-form-section">Account Security</p>
+<div class="mb-3">
+<label class="form-label" for="email">Email Address</label>
+<div class="input-group">
+<input type="email" class="form-control" id="email" required name="email" placeholder="you@example.com">
+<span class="input-group-text"><i class="fa fa-envelope"></i></span>
 </div>
 </div>
-<div class="mb-2">
-<div class="input-group input-group-lg">
-<input id="pass1" type="password" class="form-control form-control-alt"  required name="password" placeholder="Enter your login password">
+<div class="mb-3">
+<label class="form-label" for="pass1">Password</label>
+<div class="input-group has-validation">
+<input id="pass1" type="password" class="form-control" required name="password" placeholder="Create a password" minlength="8" aria-describedby="passHint">
+<span class="input-group-text"><i class="fa fa-lock"></i></span>
+<div id="pass1Error" class="invalid-feedback">Password must be at least 8 characters.</div>
 </div>
+<div id="passHint" class="form-text">Minimum 8 characters</div>
 </div>
 <div class="mb-4">
-<div class="input-group input-group-lg">
-<input id="pass2" type="password" class="form-control form-control-alt"  required placeholder="Repeat your login password">
+<label class="form-label" for="pass2">Confirm Password</label>
+<div class="input-group has-validation">
+<input id="pass2" type="password" class="form-control" required placeholder="Repeat your password">
+<span class="input-group-text"><i class="fa fa-lock"></i></span>
+<div id="pass2Error" class="invalid-feedback">Passwords do not match.</div>
 </div>
 </div>
 
 <input type="hidden" name="submit" value="1">
-<div class="text-center mb-4">
-<button id="sub_btn" onclick="verf_pw(pass1.value, pass2.value);" type="submit" class="btn btn-primary">
-<i class="fa fa-fw fa-sign-in-alt opacity-50 me-1"></i> Create Account
+<button id="sub_btn" type="submit" class="btn btn-primary btn-create-account">
+<i class="fa fa-fw fa-user-plus opacity-75 me-1"></i> Create Account
 </button>
 
-<p class="mt-4 mb-0 d-lg-flex justify-content-lg-between">
-<a class="btn btn-sm btn-alt-secondary d-block d-lg-inline-block mb-1" href="?page=forgot-pw">
-<i class="fa fa-exclamation-triangle opacity-50 me-1"></i> Forgot password
-</a>
-<a class="btn btn-sm btn-alt-secondary d-block d-lg-inline-block mb-1" href="./">
-<i class="fa fa-lock opacity-50 me-1"></i> Access Account
-</a>
-</p>
-
+<div class="hollard-auth-footer-links">
+<p class="mb-1">Already have an account? <a href="?page=login">Sign in</a></p>
+<p class="mb-0"><a href="./"><i class="fa fa-home opacity-50 me-1"></i> Back to Home</a></p>
 </div>
 </form>
-</div>
-</div>
-</div>
 </div>
 </div>
 </div>
@@ -132,18 +167,38 @@ header("location:user?page=dashboard");
 <script src="assets/js/forms.js"></script>
 <script src="assets/js/cstm.js"></script>
 <script>
-function verf_pw(pass1, pass2) {
-if (pass1 == "" | pass2 == "") {
-alert('Enter and confirm your password');
-return false;
-}else if (pass1.length < 8 ) {
-alert('Password must contain atlease 8 characters');
-return false;
-}else if (pass1 != pass2) {
-alert('Password confirmation does not match');
+var signupSubBtnHtml = document.getElementById('sub_btn').innerHTML;
+
+function validateSignupForm() {
+var pass1 = document.getElementById('pass1');
+var pass2 = document.getElementById('pass2');
+var valid = true;
+
+pass1.classList.remove('is-invalid');
+pass2.classList.remove('is-invalid');
+
+if (!pass1.value || pass1.value.length < 8) {
+pass1.classList.add('is-invalid');
+valid = false;
+}
+
+if (!pass2.value || pass1.value !== pass2.value) {
+pass2.classList.add('is-invalid');
+valid = false;
+}
+
+return valid;
+}
+
+document.getElementById('app_frm').addEventListener('submit', function(e) {
+if (!validateSignupForm()) {
+e.preventDefault();
+e.stopImmediatePropagation();
+$('#app_frm').waitMe('hide');
+document.getElementById('sub_btn').innerHTML = signupSubBtnHtml;
 return false;
 }
-}
+}, true);
 </script>
 </body>
 </html>

@@ -5,15 +5,20 @@ require_once('../const/uniques.php');
 
 if (isset($_POST['submit'])) {
 $id = get_rand_numbers(6);
-$fname = $_POST['fname'];
-$lname = $_POST['lname'];
+$fname = trim($_POST['fname']);
+$lname = trim($_POST['lname']);
 $gender = $_POST['gender'];
-$phone = $_POST['phone'];
-$city = $_POST['city'];
-$street = $_POST['street'];
-$email = $_POST['email'];
-$pass = password_hash($_POST['password'], PASSWORD_DEFAULT);;
+$phone = trim($_POST['phone']);
+$city = trim($_POST['city']);
+$street = trim($_POST['street']);
+$email = trim($_POST['email']);
+$pass = password_hash($_POST['password'], PASSWORD_DEFAULT);
 
+if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
+$_SESSION['reply'] = array(array("danger", "Please enter a valid email address"));
+header("location:../?page=onboard");
+exit;
+}
 
 try {
 $conn = new PDO('mysql:host='.DBHost.';dbname='.DBName.';charset='.DBCharset.';collation='.DBCollation.';prefix='.DBPrefix.'', DBUser, DBPass);
@@ -24,21 +29,26 @@ $stmt->execute([$email]);
 $result = $stmt->fetchAll();
 
 if (count($result) > 0) {
-$_SESSION['reply'] = array (array("danger","Email address is used"));
+$_SESSION['reply'] = array(array("danger", "Email address is already in use"));
 header("location:../?page=onboard");
-}else{
+exit;
+}
+
 $stmt = $conn->prepare("INSERT INTO tbl_users (id, first_name, last_name, gender, phone, city, street, email, login) VALUES (?,?,?,?,?,?,?,?,?)");
 $stmt->execute([$id, $fname, $lname, $gender, $phone, $city, $street, $email, $pass]);
-$_SESSION['reply'] = array (array("success","Account created successfully"));
-header("location:../?page=onboard");
-}
+$_SESSION['reply'] = array(array("success", "Account created successfully. You can now sign in."));
+header("location:../?page=login");
+exit;
 
 }catch(PDOException $e)
 {
-echo "Connection failed: " . $e->getMessage();
+$_SESSION['reply'] = array(array("danger", "Could not create account. Please try again."));
+header("location:../?page=onboard");
+exit;
 }
 
 }else{
 header("location:../");
+exit;
 }
 ?>
