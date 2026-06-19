@@ -1,5 +1,7 @@
 <?php
 require_once('../const/mail.php');
+require_once('../const/modules.php');
+$all_modules = load_modules();
 ?>
 ﻿<!doctype html>
 <html lang="en">
@@ -7,7 +9,7 @@ require_once('../const/mail.php');
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title><?php echo WBName; ?> - System Settings</title>
-<meta name="description" content="Insurance Management System">
+<meta name="description" content="Ghana Insurance Management System">
 <meta name="author" content="Bwire Mashauri">
 <base href="../">
 <link rel="shortcut icon" href="assets/media/favicons/favicon.ico">
@@ -61,6 +63,15 @@ Update email server information
 <span>Theme and Appearance</span>
 <span class="d-none d-md-block fs-xs fw-medium opacity-75 mt-md-2">
 Update theme and appearance
+</span>
+</button>
+</li>
+<li class="nav-item d-md-flex flex-md-column" role="presentation">
+<button class="nav-link text-md-start" id="btabs-modules-tab" data-bs-toggle="tab" data-bs-target="#btabs-modules" role="tab" aria-controls="btabs-modules" aria-selected="false" tabindex="-1">
+<i class="fa fa-fw fa-puzzle-piece opacity-50 me-1 d-none d-sm-inline-block"></i>
+<span>Modules</span>
+<span class="d-none d-md-block fs-xs fw-medium opacity-75 mt-md-2">
+Enable features per user role
 </span>
 </button>
 </li>
@@ -179,7 +190,8 @@ echo "Connection failed: " . $e->getMessage();
 <div class="row mb-2">
 <label class="col-sm-3 col-form-label">Currency</label>
 <div class="col-sm-9">
-<input name="currency" value="<?php echo WBCurrency; ?>" required type="text" class="form-control form-control-alt" placeholder="Enter currency">
+<input name="currency" value="<?php echo WBCurrency; ?>" required type="text" class="form-control form-control-alt" placeholder="e.g. GHS">
+<small class="text-muted">Use GHS for Ghana Cedi (displays as GH₵)</small>
 </div>
 </div>
 
@@ -539,6 +551,53 @@ echo "Connection failed: " . $e->getMessage();
 </form>
 </div>
 
+<div class="block-content tab-pane" id="btabs-modules" role="tabpanel" aria-labelledby="btabs-modules-tab" tabindex="0">
+<h4 class="">System Modules</h4>
+<p class="text-muted fs-sm mb-4">Enable or disable modules globally and control which user roles can access each module.</p>
+
+<form action="admin/core/update_modules" method="POST" autocomplete="off">
+<div class="table-responsive">
+<table class="table table-bordered table-vcenter module-toggle-table">
+<thead>
+<tr>
+<th>Module</th>
+<th class="text-center">Enabled</th>
+<th class="text-center">Admin</th>
+<th class="text-center">Staff</th>
+<th class="text-center">Policyholder</th>
+</tr>
+</thead>
+<tbody>
+<?php foreach ($all_modules as $mod) { ?>
+<tr>
+<td>
+<i class="fa <?php echo htmlspecialchars($mod['icon']); ?> me-2 text-primary"></i>
+<strong><?php echo htmlspecialchars($mod['module_name']); ?></strong>
+</td>
+<td class="text-center">
+<div class="form-check form-switch d-inline-block">
+<input class="form-check-input" type="checkbox" name="status[<?php echo (int)$mod['id']; ?>]" value="1" <?php if ((int)$mod['status'] === 1) { print 'checked'; } ?>>
+</div>
+</td>
+<td class="text-center">
+<input class="form-check-input" type="checkbox" name="admin_access[<?php echo (int)$mod['id']; ?>]" value="1" <?php if ((int)$mod['admin_access'] === 1) { print 'checked'; } ?>>
+</td>
+<td class="text-center">
+<input class="form-check-input" type="checkbox" name="staff_access[<?php echo (int)$mod['id']; ?>]" value="1" <?php if ((int)$mod['staff_access'] === 1) { print 'checked'; } ?>>
+</td>
+<td class="text-center">
+<input class="form-check-input" type="checkbox" name="user_access[<?php echo (int)$mod['id']; ?>]" value="1" <?php if ((int)$mod['user_access'] === 1) { print 'checked'; } ?>>
+</td>
+</tr>
+<?php } ?>
+</tbody>
+</table>
+</div>
+<input type="hidden" name="submit" value="1">
+<button type="submit" class="btn btn-primary">Save module settings</button>
+</form>
+</div>
+
 </div>
 </div>
 </div>
@@ -546,6 +605,7 @@ echo "Connection failed: " . $e->getMessage();
 </div>
 </div>
 
+<?php require_once('../const/footer.php'); ?>
 </main>
 
 </div>

@@ -22,7 +22,7 @@ return $number;
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title><?php echo WBName; ?> - Dashboard</title>
-<meta name="description" content="Insurance Management System">
+<meta name="description" content="Ghana Insurance Management System">
 <meta name="author" content="Bwire Mashauri">
 <base href="../">
 <link rel="shortcut icon" href="assets/media/favicons/favicon.ico">
@@ -55,7 +55,7 @@ return $number;
 <i class="fa fa-person fa-3x text-primary"></i>
 </div>
 <div class="fs-4 "><?php echo number_abbr($policy_holders); ?></div>
-<div class="text-muted">Policy Holders</div>
+<div class="text-muted">Policyholders</div>
 </div>
 </div>
 </a>
@@ -68,7 +68,7 @@ return $number;
 <i class="fa fa-person-circle-question fa-3x text-warning"></i>
 </div>
 <div class="fs-4 "><?php echo number_abbr($pending_policy_holders); ?></div>
-<div class="text-muted">Pending Policy Holders</div>
+<div class="text-muted">Pending Policyholders</div>
 </div>
 </div>
 </a>
@@ -94,7 +94,7 @@ return $number;
 <i class="fa fa-person-circle-xmark fa-3x text-danger"></i>
 </div>
 <div class="fs-4 "><?php echo number_abbr($denied_policy_holders); ?></div>
-<div class="text-muted">Denied Policy Holders</div>
+<div class="text-muted">Denied Policyholders</div>
 </div>
 </div>
 </a>
@@ -149,6 +149,7 @@ return $number;
 
 
 
+<?php require_once('../const/footer.php'); ?>
 </main>
 
 </div>

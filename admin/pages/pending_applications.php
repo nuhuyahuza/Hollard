@@ -6,8 +6,8 @@ require_once('../const/admin_dashboard.php');
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title><?php echo WBName; ?> - Pending Policy Holders</title>
-<meta name="description" content="Insurance Management System">
+<title><?php echo WBName; ?> - Pending Policyholders</title>
+<meta name="description" content="Ghana Insurance Management System">
 <meta name="author" content="Bwire Mashauri">
 <base href="../">
 <link rel="shortcut icon" href="assets/media/favicons/favicon.ico">
@@ -29,7 +29,7 @@ require_once('../const/admin_dashboard.php');
 <div class="block block-rounded">
 <div class="block-header block-header-default">
 <h3 class="block-title">
-Pending Policy Holders
+Pending Policyholders
 </h3>
 <a class="btn btn-sm btn-alt-secondary js-bs-tooltip-enabled" href="admin?page=applications">All</a>&nbsp;
 <a class="btn btn-sm btn-alt-secondary js-bs-tooltip-enabled" href="admin?page=pending_applications">Pending</a>&nbsp;
@@ -84,10 +84,10 @@ $months = $row[5];
 <?php echo $row[22]; ?>
 </td>
 <td class="" align="right">
-<?php echo number_format($row[3]); ?> <?php echo WBCurrency; ?>
+<?php echo money($row[3]); ?>
 </td>
 <td class="" align="right">
-<?php echo number_format($row[4]); ?> <?php echo WBCurrency; ?>
+<?php echo money($row[4]); ?>
 </td>
 <td class="">
 <?php echo $row[5]; ?> Month(s)
@@ -195,6 +195,7 @@ echo "Connection failed: " . $e->getMessage();
 </div>
 </div>
 
+<?php require_once('../const/footer.php'); ?>
 </main>
 
 </div>

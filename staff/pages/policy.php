@@ -6,8 +6,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title><?php echo WBName; ?> - Insurance Policy</title>
-<meta name="description" content="Insurance Management System">
+<title><?php echo WBName; ?> - Insurance Product</title>
+<meta name="description" content="Ghana Insurance Management System">
 <meta name="author" content="Bwire Mashauri">
 <base href="../">
 <link rel="shortcut icon" href="assets/media/favicons/favicon.ico">
@@ -29,7 +29,7 @@
 <div class="block block-rounded">
 <div class="block-header block-header-default">
 <h3 class="block-title">
-Insurance Policy
+Insurance Product
 </h3>
 </div>
 <div class="block-content block-content-full">
@@ -70,10 +70,10 @@ foreach($result as $row)
 <?php echo $row[13]; ?>
 </td>
 <td class="" align="right">
-<?php echo number_format($row[4]); ?> <?php echo WBCurrency; ?>
+<?php echo money($row[4]); ?>
 </td>
 <td class="" align="right">
-<?php echo number_format($row[5]); ?> <?php echo WBCurrency; ?>
+<?php echo money($row[5]); ?>
 </td>
 <td class="">
 <?php echo $row[6]; ?> Month(s)
@@ -111,6 +111,7 @@ echo "Connection failed: " . $e->getMessage();
 </div>
 </div>
 
+<?php require_once('../const/footer.php'); ?>
 </main>
 
 </div>

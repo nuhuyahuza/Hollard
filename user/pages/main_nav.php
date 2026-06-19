@@ -1,10 +1,17 @@
+<?php
+require_once('../const/head_extras.php');
+require_once('../const/modules.php');
+$current_page = $_GET['page'] ?? 'dashboard';
+$show_insurance = module_allowed('policies', $level) || module_allowed('applications', $level);
+$show_tickets = module_allowed('tickets', $level);
+?>
 <header id="page-header">
 <div class="content-header">
 <div class="d-flex align-items-center">
 
-<a class=" text-white tracking-wide" href="admin?page=dashboard">
+<a class="text-white tracking-wide" href="user?page=dashboard">
 <span style="font-size:21px;" class="smini-hidden">
-E-Insurance
+<?php echo htmlspecialchars(WBName); ?>
 </span>
 </a>
 </div>
@@ -114,49 +121,65 @@ Menu
 
 <div id="main-navigation" class="d-none d-lg-block push">
 <ul class="nav-main nav-main-horizontal nav-main-hover">
+<?php if (module_allowed('dashboard', $level)) { ?>
 <li class="nav-main-item">
-<a class="nav-main-link <?php if ($_GET['page'] == "dashboard") { print ' active ';} ?>" href="user?page=dashboard">
+<a class="nav-main-link <?php if ($current_page == "dashboard") { print ' active ';} ?>" href="user?page=dashboard">
 <i class="nav-main-link-icon fa fa-location-arrow"></i>
 <span class="nav-main-link-name">Dashboard</span>
 </a>
 </li>
+<?php } ?>
+<?php if ($show_insurance) { ?>
 <li class="nav-main-item">
-<a class="nav-main-link nav-main-link-submenu <?php if ($_GET['page'] == "apply" || $_GET['page'] == "history") { print ' active ';} ?>" data-toggle="submenu" aria-haspopup="true" aria-expanded="false" href="javascript:void(0);">
+<a class="nav-main-link nav-main-link-submenu <?php if (in_array($current_page, ['apply','history','pending_applications','approved_applications','denied_applications'])) { print ' active ';} ?>" data-toggle="submenu" aria-haspopup="true" aria-expanded="false" href="javascript:void(0);">
 <i class="nav-main-link-icon fa fa-book"></i>
-<span class="nav-main-link-name">Insurance</span>
+<span class="nav-main-link-name">My Policies</span>
 </a>
 <ul class="nav-main-submenu">
+<?php if (module_allowed('policies', $level)) { ?>
 <li class="nav-main-item">
-<a class="nav-main-link <?php if ($_GET['page'] == "apply") { print ' active ';} ?>" href="user?page=apply">
-<span class="nav-main-link-name">Apply Insurance</span>
+<a class="nav-main-link <?php if ($current_page == "apply") { print ' active ';} ?>" href="user?page=apply">
+<span class="nav-main-link-name">Apply for Cover</span>
 </a>
 </li>
+<?php } ?>
+<?php if (module_allowed('applications', $level)) { ?>
 <li class="nav-main-item">
-<a class="nav-main-link <?php if ($_GET['page'] == "history") { print ' active ';} ?>" href="user?page=history">
-<span class="nav-main-link-name">Insurance History</span>
+<a class="nav-main-link <?php if (in_array($current_page, ['history','pending_applications','approved_applications','denied_applications'])) { print ' active ';} ?>" href="user?page=history">
+<span class="nav-main-link-name">Policy History</span>
 </a>
 </li>
+<?php } ?>
 </ul>
 </li>
-
+<?php } ?>
+<?php if ($show_tickets) { ?>
 <li class="nav-main-item">
-<a class="nav-main-link nav-main-link-submenu <?php if ($_GET['page'] == "generate" || $_GET['page'] == "history2") { print ' active ';} ?>" data-toggle="submenu" aria-haspopup="true" aria-expanded="false" href="javascript:void(0);">
+<a class="nav-main-link nav-main-link-submenu <?php if (in_array($current_page, ['generate','history2','pending_tickets','active_tickets','closed_tickets'])) { print ' active ';} ?>" data-toggle="submenu" aria-haspopup="true" aria-expanded="false" href="javascript:void(0);">
 <i class="nav-main-link-icon fa fa-file-lines"></i>
 <span class="nav-main-link-name">Support Tickets</span>
 </a>
 <ul class="nav-main-submenu">
 <li class="nav-main-item">
-<a class="nav-main-link <?php if ($_GET['page'] == "generate") { print ' active ';} ?>" href="user?page=generate">
-<span class="nav-main-link-name">Generate</span>
+<a class="nav-main-link <?php if ($current_page == "generate") { print ' active ';} ?>" href="user?page=generate">
+<span class="nav-main-link-name">Raise a Ticket</span>
 </a>
 </li>
 <li class="nav-main-item">
-<a class="nav-main-link <?php if ($_GET['page'] == "history2") { print ' active ';} ?>" href="user?page=history2">
+<a class="nav-main-link <?php if (in_array($current_page, ['history2','pending_tickets','active_tickets','closed_tickets'])) { print ' active ';} ?>" href="user?page=history2">
 <span class="nav-main-link-name">Ticket History</span>
 </a>
 </li>
 </ul>
 </li>
-
+<?php } ?>
+<?php if (module_allowed('claims', $level)) { ?>
+<li class="nav-main-item">
+<a class="nav-main-link" href="user?page=dashboard">
+<i class="nav-main-link-icon fa fa-file-invoice"></i>
+<span class="nav-main-link-name">Claims</span>
+</a>
+</li>
+<?php } ?>
 </ul>
 </div>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title><?php echo WBName; ?> - Insurance History</title>
-<meta name="description" content="Insurance Management System">
+<meta name="description" content="Ghana Insurance Management System">
 <meta name="author" content="Bwire Mashauri">
 <base href="../">
 <link rel="shortcut icon" href="assets/media/favicons/favicon.ico">
@@ -26,7 +26,7 @@
 
 <div class="block block-rounded">
 <div class="block-header block-header-default">
-<h3 class="block-title">Insurance Policy History</h3>
+<h3 class="block-title">Insurance Product History</h3>
 </div>
 <div class="block-content">
 <table class="table table-bordered table-vcenter js-dataTable-buttons">
@@ -69,10 +69,10 @@ $months = $row[5];
 <?php echo $row[22]; ?>
 </td>
 <td class="" align="right">
-<?php echo number_format($row[3]); ?> <?php echo WBCurrency; ?>
+<?php echo money($row[3]); ?>
 </td>
 <td class="" align="right">
-<?php echo number_format($row[4]); ?> <?php echo WBCurrency; ?>
+<?php echo money($row[4]); ?>
 </td>
 <td class="">
 <?php echo $row[5]; ?> Month(s)
@@ -156,6 +156,7 @@ echo "Connection failed: " . $e->getMessage();
 </div>
 </div>
 
+<?php require_once('../const/footer.php'); ?>
 </main>
 
 </div>

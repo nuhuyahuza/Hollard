@@ -169,13 +169,13 @@ $html = '<br><br><b style="font-size:10pt;">2. Policy Details</b><br>
 <tr>
 <td>Sum Assured</td>
 <td style="text-align:right;">
-'.number_format($sum_ass).' '.WBCurrency.'
+'.money($sum_ass).'
 </td>
 </tr>
 <tr>
 <td>Premium</td>
 <td style="text-align:right;">
-'.number_format($premium).' '.WBCurrency.'
+'.money($premium).'
 </td>
 </tr>
 <tr>

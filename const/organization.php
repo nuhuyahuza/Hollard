@@ -1,4 +1,5 @@
 <?php
+require_once __DIR__ . '/currency.php';
 try
 {
 $conn = new PDO('mysql:host='.DBHost.';dbname='.DBName.';charset='.DBCharset.';collation='.DBCollation.';prefix='.DBPrefix.'', DBUser, DBPass);

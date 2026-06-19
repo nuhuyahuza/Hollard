@@ -1,9 +1,14 @@
+<?php
+require_once('../const/head_extras.php');
+require_once('../const/modules.php');
+$current_page = $_GET['page'] ?? 'dashboard';
+?>
 <nav id="sidebar" aria-label="Main Navigation">
 <div class="bg-header-dark">
 <div class="content-header bg-white-5">
-<a class=" text-white tracking-wide" href="staff?page=dashboard">
+<a class="text-white tracking-wide" href="staff?page=dashboard">
 <span style="font-size:21px;" class="smini-hidden">
-E-Insurance
+<?php echo htmlspecialchars(WBName); ?>
 </span>
 </a>
 <div>
@@ -13,54 +18,78 @@ E-Insurance
 <div class="js-sidebar-scroll">
 <div class="content-side">
 <ul class="nav-main">
+<?php if (module_allowed('dashboard', $level)) { ?>
 <li class="nav-main-item">
-<a class="nav-main-link <?php if ($_GET['page'] == "dashboard") { print ' active ';} ?>" href="staff?page=dashboard">
+<a class="nav-main-link <?php if ($current_page == "dashboard") { print ' active ';} ?>" href="staff?page=dashboard">
 <i class="nav-main-link-icon fa fa-location-arrow"></i>
 <span class="nav-main-link-name">Dashboard</span>
 </a>
 </li>
+<?php } ?>
+<?php if (module_allowed('categories', $level)) { ?>
 <li class="nav-main-item">
-<a class="nav-main-link <?php if ($_GET['page'] == "categories") { print ' active ';} ?>" href="staff?page=categories">
+<a class="nav-main-link <?php if ($current_page == "categories") { print ' active ';} ?>" href="staff?page=categories">
 <i class="nav-main-link-icon fa fa-folder"></i>
-<span class="nav-main-link-name">Categories</span>
+<span class="nav-main-link-name">Product Categories</span>
 </a>
 </li>
+<?php } ?>
+<?php if (module_allowed('sub_categories', $level)) { ?>
 <li class="nav-main-item">
-<a class="nav-main-link <?php if ($_GET['page'] == "sub-categories") { print ' active ';} ?>" href="staff?page=sub-categories">
+<a class="nav-main-link <?php if ($current_page == "sub-categories") { print ' active ';} ?>" href="staff?page=sub-categories">
 <i class="nav-main-link-icon fa fa-bookmark"></i>
 <span class="nav-main-link-name">Sub-Categories</span>
 </a>
 </li>
+<?php } ?>
+<?php if (module_allowed('ticket_categories', $level)) { ?>
 <li class="nav-main-item">
-<a class="nav-main-link <?php if ($_GET['page'] == "ticket_categories") { print ' active ';} ?>" href="staff?page=ticket_categories">
+<a class="nav-main-link <?php if ($current_page == "ticket_categories") { print ' active ';} ?>" href="staff?page=ticket_categories">
 <i class="nav-main-link-icon fa fa-comments"></i>
 <span class="nav-main-link-name">Ticket Categories</span>
 </a>
 </li>
+<?php } ?>
+<?php if (module_allowed('users', $level)) { ?>
 <li class="nav-main-item">
-<a class="nav-main-link <?php if ($_GET['page'] == "users") { print ' active ';} ?>" href="staff?page=users">
+<a class="nav-main-link <?php if ($current_page == "users") { print ' active ';} ?>" href="staff?page=users">
 <i class="nav-main-link-icon fa fa-users"></i>
 <span class="nav-main-link-name">Users</span>
 </a>
 </li>
+<?php } ?>
+<?php if (module_allowed('policies', $level)) { ?>
 <li class="nav-main-item">
-<a class="nav-main-link <?php if ($_GET['page'] == "policy") { print ' active ';} ?>" href="staff?page=policy">
+<a class="nav-main-link <?php if ($current_page == "policy") { print ' active ';} ?>" href="staff?page=policy">
 <i class="nav-main-link-icon fa fa-life-ring"></i>
-<span class="nav-main-link-name">Insurance Policy</span>
+<span class="nav-main-link-name">Insurance Products</span>
 </a>
 </li>
+<?php } ?>
+<?php if (module_allowed('applications', $level)) { ?>
 <li class="nav-main-item">
-<a class="nav-main-link <?php if ($_GET['page'] == "applications") { print ' active ';} ?>" href="staff?page=applications">
+<a class="nav-main-link <?php if (in_array($current_page, ['applications','pending_applications','approved_applications','denied_applications'])) { print ' active ';} ?>" href="staff?page=applications">
 <i class="nav-main-link-icon fa fa-person"></i>
-<span class="nav-main-link-name">Policy Holders</span>
+<span class="nav-main-link-name">Policyholders</span>
 </a>
 </li>
+<?php } ?>
+<?php if (module_allowed('tickets', $level)) { ?>
 <li class="nav-main-item">
-<a class="nav-main-link <?php if ($_GET['page'] == "tickets") { print ' active ';} ?>" href="staff?page=tickets">
+<a class="nav-main-link <?php if (in_array($current_page, ['tickets','active_tickets','closed_tickets','ticket-detail'])) { print ' active ';} ?>" href="staff?page=tickets">
 <i class="nav-main-link-icon fa fa-file-lines"></i>
 <span class="nav-main-link-name">Support Tickets</span>
 </a>
 </li>
+<?php } ?>
+<?php if (module_allowed('claims', $level)) { ?>
+<li class="nav-main-item">
+<a class="nav-main-link" href="staff?page=dashboard">
+<i class="nav-main-link-icon fa fa-file-invoice"></i>
+<span class="nav-main-link-name">Claims</span>
+</a>
+</li>
+<?php } ?>
 </ul>
 </div>
 </div>

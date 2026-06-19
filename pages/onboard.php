@@ -24,12 +24,13 @@ header("location:user?page=dashboard");
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title><?php echo WBName; ?> - Create Account</title>
-<meta name="description" content="Insurance Management System">
+<meta name="description" content="Ghana Insurance Management System">
 <meta name="author" content="Bwire Mashauri">
 <link rel="shortcut icon" href="assets/media/favicons/favicon.ico">
 <link rel="stylesheet" id="css-main" href="assets/css/dashmix.min-5.4.css">
 <?php if (Theme !== "") { print '<link rel="stylesheet" id="css-theme" href="assets/css/themes/'.Theme.'">'; } ?>
 <link type="text/css" rel="stylesheet" href="assets/loader/waitMe.css">
+<link rel="stylesheet" href="assets/css/custom.css">
 </head>
 <body>
 <div id="page-container">
@@ -43,7 +44,7 @@ header("location:user?page=dashboard");
 <a class="link-fx fw-bold fs-2" href="./">
 <span class="text-primary"><?php echo WBName; ?></span>
 </a>
-<p class="text-uppercase fw-bold fs-sm text-muted">Insurance Management System</p>
+<p class="text-uppercase fw-bold fs-sm text-muted">Ghana Insurance Management System</p>
 </div>
 
 <div class="row g-0 justify-content-center">

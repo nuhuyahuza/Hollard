@@ -7,7 +7,7 @@ require_once('../const/admin_dashboard.php');
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title><?php echo WBName; ?> - Staff</title>
-<meta name="description" content="Insurance Management System">
+<meta name="description" content="Ghana Insurance Management System">
 <meta name="author" content="Bwire Mashauri">
 <base href="../">
 <link rel="shortcut icon" href="assets/media/favicons/favicon.ico">
@@ -298,6 +298,7 @@ Download excel template from <a download href="templates/import_staff.xlsx" clas
 </div>
 </div>
 
+<?php require_once('../const/footer.php'); ?>
 </main>
 
 </div>

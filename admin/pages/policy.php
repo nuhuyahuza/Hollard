@@ -6,8 +6,8 @@ require_once('../const/admin_dashboard.php');
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title><?php echo WBName; ?> - Insurance Policy</title>
-<meta name="description" content="Insurance Management System">
+<title><?php echo WBName; ?> - Insurance Product</title>
+<meta name="description" content="Ghana Insurance Management System">
 <meta name="author" content="Bwire Mashauri">
 <base href="../">
 <link rel="shortcut icon" href="assets/media/favicons/favicon.ico">
@@ -29,7 +29,7 @@ require_once('../const/admin_dashboard.php');
 <div class="block block-rounded">
 <div class="block-header block-header-default">
 <h3 class="block-title">
-Insurance Policy
+Insurance Product
 </h3>
 <button type="button" class="btn btn-sm btn-alt-secondary js-bs-tooltip-enabled" data-bs-toggle="modal" data-bs-target="#modal-default-fadein" data-bs-keyboard="false" data-bs-backdrop="static">
 <i class="fa fa-plus"></i> New
@@ -74,10 +74,10 @@ foreach($result as $row)
 <?php echo $row[13]; ?>
 </td>
 <td class="" align="right">
-<?php echo number_format($row[4]); ?> <?php echo WBCurrency; ?>
+<?php echo money($row[4]); ?>
 </td>
 <td class="" align="right">
-<?php echo number_format($row[5]); ?> <?php echo WBCurrency; ?>
+<?php echo money($row[5]); ?>
 </td>
 <td class="">
 <?php echo $row[6]; ?> Month(s)
@@ -131,7 +131,7 @@ echo "Connection failed: " . $e->getMessage();
 <div class="modal-content">
 <form id="app_frm" action="admin/core/new_policy" method="POST" autocomplete="off">
 <div class="modal-header">
-<h5 class="modal-title">New Insurance Policy</h5>
+<h5 class="modal-title">New Insurance Product</h5>
 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 </div>
 <div class="modal-body pb-1">
@@ -181,15 +181,15 @@ echo "Connection failed: " . $e->getMessage();
 </div>
 </div>
 <div class="row mb-2">
-<label class="col-sm-4 col-form-label">Sum Assured (<?php echo WBCurrency; ?>)</label>
+<label class="col-sm-4 col-form-label">Sum Assured (<?php echo currency_label(); ?>)</label>
 <div class="col-sm-8">
-<input name="sum_ass" required type="number" class="form-control form-control-alt" placeholder="Enter sum assured in <?php echo WBCurrency; ?>">
+<input name="sum_ass" required type="number" class="form-control form-control-alt" placeholder="Enter sum assured in <?php echo currency_label(); ?>">
 </div>
 </div>
 <div class="row mb-2">
-<label class="col-sm-4 col-form-label">Premium (<?php echo WBCurrency; ?>)</label>
+<label class="col-sm-4 col-form-label">Premium (<?php echo currency_label(); ?>)</label>
 <div class="col-sm-8">
-<input name="premium" required type="number" class="form-control form-control-alt" placeholder="Enter premium in <?php echo WBCurrency; ?>">
+<input name="premium" required type="number" class="form-control form-control-alt" placeholder="Enter premium in <?php echo currency_label(); ?>">
 </div>
 </div>
 <div class="row mb-2">
@@ -216,7 +216,7 @@ echo "Connection failed: " . $e->getMessage();
 <div class="modal-content">
 <form id="app_frm3" action="admin/core/update_policy" method="POST" autocomplete="off">
 <div class="modal-header">
-<h5 class="modal-title">Edit Insurance Policy</h5>
+<h5 class="modal-title">Edit Insurance Product</h5>
 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
 </div>
 <div class="modal-body pb-1">
@@ -266,15 +266,15 @@ echo "Connection failed: " . $e->getMessage();
 </div>
 </div>
 <div class="row mb-2">
-<label class="col-sm-4 col-form-label">Sum Assured (<?php echo WBCurrency; ?>)</label>
+<label class="col-sm-4 col-form-label">Sum Assured (<?php echo currency_label(); ?>)</label>
 <div class="col-sm-8">
-<input id="sum" name="sum_ass" required type="number" class="form-control form-control-alt" placeholder="Enter sum assured in <?php echo WBCurrency; ?>">
+<input id="sum" name="sum_ass" required type="number" class="form-control form-control-alt" placeholder="Enter sum assured in <?php echo currency_label(); ?>">
 </div>
 </div>
 <div class="row mb-2">
-<label class="col-sm-4 col-form-label">Premium (<?php echo WBCurrency; ?>)</label>
+<label class="col-sm-4 col-form-label">Premium (<?php echo currency_label(); ?>)</label>
 <div class="col-sm-8">
-<input id="premium" name="premium" required type="number" class="form-control form-control-alt" placeholder="Enter premium in <?php echo WBCurrency; ?>">
+<input id="premium" name="premium" required type="number" class="form-control form-control-alt" placeholder="Enter premium in <?php echo currency_label(); ?>">
 </div>
 </div>
 <div class="row mb-2">
@@ -306,6 +306,7 @@ echo "Connection failed: " . $e->getMessage();
 </div>
 </div>
 </div>
+<?php require_once('../const/footer.php'); ?>
 </main>
 
 </div>
