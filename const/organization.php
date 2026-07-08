@@ -1,9 +1,11 @@
 <?php
 require_once __DIR__ . '/currency.php';
+require_once __DIR__ . '/seed.php';
 try
 {
 $conn = new PDO('mysql:host='.DBHost.';dbname='.DBName.';charset='.DBCharset.';collation='.DBCollation.';prefix='.DBPrefix.'', DBUser, DBPass);
 $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
+ensure_policy_application_columns($conn);
 
 $stmt = $conn->prepare("SELECT * FROM tbl_organization LIMIT 1");
 $stmt->execute();
@@ -33,5 +35,35 @@ date_default_timezone_set(WBTimezone);
 }
 }catch(PDOException $e)
 {
+}
+
+function wb_pdf_logo_path()
+{
+return __DIR__.'/../assets/media/logo/'.WBLogo;
+}
+
+function wb_can_render_pdf_logo()
+{
+$logo_path = wb_pdf_logo_path();
+
+if (!defined('WBLogo') || WBLogo === '' || !file_exists($logo_path)) {
+return false;
+}
+
+$extension = strtolower(pathinfo($logo_path, PATHINFO_EXTENSION));
+if ($extension !== 'png') {
+return true;
+}
+
+return extension_loaded('gd') || extension_loaded('imagick');
+}
+
+function wb_pdf_logo_html($relative_path)
+{
+if (!wb_can_render_pdf_logo()) {
+return '';
+}
+
+return '<img width="80" src="'.$relative_path.htmlspecialchars(WBLogo, ENT_QUOTES, 'UTF-8').'">';
 }
 ?>

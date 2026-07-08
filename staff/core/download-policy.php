@@ -83,7 +83,7 @@ $pdf->AddPage();
 
 $html = '<table width="100%" cellpadding="3">
 <tr>
-<td ><img width="80" src="../../assets/media/logo/'.WBLogo.'">
+<td >'.wb_pdf_logo_html('../../assets/media/logo/').'
 <h5><b style="font-size:18pt;">'.WBName.'</b>
 <br><b style="font-size:10pt;">'.WBCity.', '.WBStreet.', '.WBCountry.'</b><br>
 <b style="font-size:10pt;" class="report_head">Phone : '.WBPhone.', Email : '.WBEmail.'</b><br>

@@ -23,7 +23,8 @@ $result = $stmt->fetchAll();
 
 if (count($result) < 1) {
 $_SESSION['reply'] = array (array("danger","Invalid login credentials"));
-header("location:../");
+header("location:../?page=login");
+exit;
 }else{
 
 foreach($result as $row)
@@ -34,7 +35,8 @@ $ip =  $_SERVER['REMOTE_ADDR'];
 $loc = $row['level'];
 if ($row[10] == "0") {
 $_SESSION['reply'] = array (array("danger","Your access is revoked"));
-header("location:../");
+header("location:../?page=login");
+exit;
 }else{
 if (password_verify($_password, $row[8])) {
 
@@ -50,19 +52,23 @@ setcookie("__insuarance__key", $session_id, time() + (60 * $cookie_length), "/")
 switch ($loc) {
 case '0':
 header("location:../admin?page=dashboard");
+exit;
 break;
 
 case '1':
 header("location:../staff?page=dashboard");
+exit;
 break;
 
 default:
 header("location:../user?page=dashboard");
+exit;
 }
 
 }else{
 $_SESSION['reply'] = array (array("danger","Invalid login credentials"));
-header("location:../");
+header("location:../?page=login");
+exit;
 }
 }
 }
@@ -76,6 +82,7 @@ echo "Connection failed: " . $e->getMessage();
 }
 
 }else{
-header("location:../");
+header("location:../?page=login");
+exit;
 }
 ?>

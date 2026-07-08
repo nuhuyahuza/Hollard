@@ -10,7 +10,7 @@ try {
 $conn = new PDO('mysql:host='.DBHost.';dbname='.DBName.';charset='.DBCharset.';collation='.DBCollation.';prefix='.DBPrefix.'', DBUser, DBPass);
 $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-$stmt = $conn->prepare("SELECT * FROM tbl_policy_applications LEFT JOIN tbl_insuarance_policy ON tbl_policy_applications.policy_id = tbl_insuarance_policy.id LEFT JOIN tbl_insuarance_category ON tbl_insuarance_policy.category = tbl_insuarance_category.id LEFT JOIN tbl_insuarance_sub_category ON tbl_insuarance_policy.sub_category = tbl_insuarance_sub_category.id WHERE tbl_policy_applications.id = ? AND tbl_policy_applications.member_id = ? ORDER BY tbl_policy_applications.id");
+$stmt = $conn->prepare("SELECT * FROM tbl_policy_applications LEFT JOIN tbl_insuarance_policy ON tbl_policy_applications.policy_id = tbl_insuarance_policy.id LEFT JOIN tbl_insuarance_category ON tbl_insuarance_policy.category = tbl_insuarance_category.id LEFT JOIN tbl_insuarance_sub_category ON tbl_insuarance_policy.sub_category = tbl_insuarance_sub_category.id LEFT JOIN tbl_users ON tbl_policy_applications.member_id = tbl_users.id WHERE tbl_policy_applications.id = ? AND tbl_policy_applications.member_id = ? ORDER BY tbl_policy_applications.id");
 $stmt->execute([$policy_number, $account_id]);
 $result = $stmt->fetchAll();
 
@@ -34,6 +34,13 @@ $active_date2 = $row[6];
 $date2=date_create($active_date2);
 date_add($date2,date_interval_create_from_date_string("$tenure months"));
 $new_d2 = date_format($date2,"d F Y");
+
+$fname = $row[25];
+$lname = $row[26];
+$gender = $row[27];
+$phone = $row[28];
+$city = $row[29];
+$street = $row[30];
 
 }
 
@@ -73,7 +80,7 @@ $pdf->AddPage();
 
 $html = '<table width="100%" cellpadding="3">
 <tr>
-<td ><img width="80" src="../../assets/media/logo/'.WBLogo.'">
+<td >'.wb_pdf_logo_html('../../assets/media/logo/').'
 <h5><b style="font-size:18pt;">'.WBName.'</b>
 <br><b style="font-size:10pt;">'.WBCity.', '.WBStreet.', '.WBCountry.'</b><br>
 <b style="font-size:10pt;" class="report_head">Phone : '.WBPhone.', Email : '.WBEmail.'</b><br>

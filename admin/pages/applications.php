@@ -49,6 +49,7 @@ Policyholders
 <th>Premium</th>
 <th>Tenure</th>
 <th style="width: 5%;">Status</th>
+<th>Reason</th>
 <th style="width: 5%;"></th>
 </tr>
 </thead>
@@ -59,7 +60,7 @@ try {
 $conn = new PDO('mysql:host='.DBHost.';dbname='.DBName.';charset='.DBCharset.';collation='.DBCollation.';prefix='.DBPrefix.'', DBUser, DBPass);
 $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-$stmt = $conn->prepare("SELECT * FROM tbl_policy_applications LEFT JOIN tbl_insuarance_policy ON tbl_policy_applications.policy_id = tbl_insuarance_policy.id LEFT JOIN tbl_insuarance_category ON tbl_insuarance_policy.category = tbl_insuarance_category.id LEFT JOIN tbl_insuarance_sub_category ON tbl_insuarance_policy.sub_category = tbl_insuarance_sub_category.id LEFT JOIN tbl_users ON tbl_policy_applications.member_id = tbl_users.id ORDER BY tbl_policy_applications.id");
+$stmt = $conn->prepare("SELECT tbl_policy_applications.*, tbl_insuarance_policy.*, tbl_insuarance_category.*, tbl_insuarance_sub_category.*, tbl_users.*, tbl_policy_applications.rejection_reason AS application_rejection_reason FROM tbl_policy_applications LEFT JOIN tbl_insuarance_policy ON tbl_policy_applications.policy_id = tbl_insuarance_policy.id LEFT JOIN tbl_insuarance_category ON tbl_insuarance_policy.category = tbl_insuarance_category.id LEFT JOIN tbl_insuarance_sub_category ON tbl_insuarance_policy.sub_category = tbl_insuarance_sub_category.id LEFT JOIN tbl_users ON tbl_policy_applications.member_id = tbl_users.id ORDER BY tbl_policy_applications.id");
 $stmt->execute();
 $result = $stmt->fetchAll();
 
@@ -126,6 +127,20 @@ break;
 </td>
 
 
+<td class="">
+<?php
+if ($row[8] == '2') {
+if (isset($row['application_rejection_reason']) && trim((string) $row['application_rejection_reason']) !== '') {
+echo htmlspecialchars($row['application_rejection_reason']);
+}else{
+echo 'Not provided';
+}
+}else{
+echo '-';
+}
+?>
+</td>
+
 <td class=" text-center">
 <?php
 $download = 0;
@@ -139,9 +154,16 @@ case '0':
 <i class="fa fa-check"></i>
 </a>
 &nbsp;
-<a class="btn btn-sm btn-alt-danger js-bs-tooltip-enabled" onclick="return confirm('Are you sure you want to deny policy?');" href="admin/core/deny_policy?id=<?php echo $row[0]; ?>&auth=<?php echo $row[1]; ?>&src=<?php echo $_GET['page']; ?>&tit=<?php echo $row[10]; ?>">
+<form class="d-inline-block" method="post" action="admin/core/deny_policy" onsubmit='return submitDenyPolicy(this, <?php echo json_encode($row[10]); ?>);'>
+<input type="hidden" name="id" value="<?php echo htmlspecialchars($row[0]); ?>">
+<input type="hidden" name="auth" value="<?php echo htmlspecialchars($row[1]); ?>">
+<input type="hidden" name="src" value="<?php echo htmlspecialchars($_GET['page']); ?>">
+<input type="hidden" name="tit" value="<?php echo htmlspecialchars($row[10]); ?>">
+<input type="hidden" name="reason" value="">
+<button type="submit" class="btn btn-sm btn-alt-danger js-bs-tooltip-enabled">
 <i class="fa fa-times"></i>
-</a>
+</button>
+</form>
 </div>
 
 <?php
@@ -215,5 +237,23 @@ echo "Connection failed: " . $e->getMessage();
 <script src="assets/js/plugins/datatables-buttons/buttons.print.min.js"></script>
 <script src="assets/js/plugins/datatables-buttons/buttons.html5.min.js"></script>
 <script src="assets/js/pages/be_tables_datatables.min.js"></script>
+<script>
+function submitDenyPolicy(form, policyTitle) {
+var reason = window.prompt('Enter the reason for denying ' + policyTitle + ':');
+
+if (reason === null) {
+return false;
+}
+
+reason = reason.trim();
+if (reason === '') {
+alert('A rejection reason is required.');
+return false;
+}
+
+form.querySelector('input[name="reason"]').value = reason;
+return window.confirm('Are you sure you want to deny this policy application?');
+}
+</script>
 </body>
 </html>

@@ -37,6 +37,7 @@
 <th>Tenure</th>
 <th>Active Date</th>
 <th>Status</th>
+<th>Reason</th>
 <th style="width: 5%;">Download</th>
 </tr>
 </thead>
@@ -47,7 +48,7 @@ try {
 $conn = new PDO('mysql:host='.DBHost.';dbname='.DBName.';charset='.DBCharset.';collation='.DBCollation.';prefix='.DBPrefix.'', DBUser, DBPass);
 $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-$stmt = $conn->prepare("SELECT * FROM tbl_policy_applications LEFT JOIN tbl_insuarance_policy ON tbl_policy_applications.policy_id = tbl_insuarance_policy.id LEFT JOIN tbl_insuarance_category ON tbl_insuarance_policy.category = tbl_insuarance_category.id LEFT JOIN tbl_insuarance_sub_category ON tbl_insuarance_policy.sub_category = tbl_insuarance_sub_category.id WHERE tbl_policy_applications.member_id = ? ORDER BY tbl_policy_applications.id");
+$stmt = $conn->prepare("SELECT tbl_policy_applications.*, tbl_insuarance_policy.*, tbl_insuarance_category.*, tbl_insuarance_sub_category.*, tbl_policy_applications.rejection_reason AS application_rejection_reason FROM tbl_policy_applications LEFT JOIN tbl_insuarance_policy ON tbl_policy_applications.policy_id = tbl_insuarance_policy.id LEFT JOIN tbl_insuarance_category ON tbl_insuarance_policy.category = tbl_insuarance_category.id LEFT JOIN tbl_insuarance_sub_category ON tbl_insuarance_policy.sub_category = tbl_insuarance_sub_category.id WHERE tbl_policy_applications.member_id = ? ORDER BY tbl_policy_applications.id");
 $stmt->execute([$account_id]);
 $result = $stmt->fetchAll();
 
@@ -114,6 +115,21 @@ $download = 1;
 }
 
 break;
+}
+?>
+</td>
+
+
+<td class="">
+<?php
+if ($row[8] == '2') {
+if (isset($row['application_rejection_reason']) && trim((string) $row['application_rejection_reason']) !== '') {
+echo htmlspecialchars($row['application_rejection_reason']);
+}else{
+echo 'Not provided';
+}
+}else{
+echo '-';
 }
 ?>
 </td>
