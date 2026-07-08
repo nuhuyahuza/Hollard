@@ -3,6 +3,8 @@
  * Module access control – loads tbl_modules and provides helpers.
  */
 
+require_once __DIR__ . '/seed.php';
+
 $MODULES = [];
 $PAGE_MODULE_MAP = [
     'dashboard' => 'dashboard',
@@ -47,6 +49,7 @@ function load_modules()
         $conn->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
         ensure_modules_table($conn);
+        ensure_catalog_seed($conn);
 
         $stmt = $conn->prepare('SELECT * FROM tbl_modules ORDER BY sort_order ASC');
         $stmt->execute();
