@@ -30,6 +30,15 @@ $PAGE_MODULE_MAP = [
     'generate' => 'tickets',
     'history2' => 'tickets',
     'message_center' => 'tickets',
+    'claims' => 'claims',
+    'submit_claim' => 'claims',
+    'pending_claims' => 'claims',
+    'assigned_claims' => 'claims',
+    'approved_claims' => 'claims',
+    'rejected_claims' => 'claims',
+    'settled_claims' => 'claims',
+    'claim-detail' => 'claims',
+    'claim-messages' => 'claims',
 ];
 
 function load_modules()
@@ -50,6 +59,7 @@ function load_modules()
 
         ensure_modules_table($conn);
         ensure_catalog_seed($conn);
+        ensure_claims_module($conn);
 
         $stmt = $conn->prepare('SELECT * FROM tbl_modules ORDER BY sort_order ASC');
         $stmt->execute();
@@ -115,8 +125,18 @@ function default_modules_fallback()
         'applications' => ['module_key' => 'applications', 'status' => 1, 'admin_access' => 1, 'staff_access' => 1, 'user_access' => 1],
         'tickets' => ['module_key' => 'tickets', 'status' => 1, 'admin_access' => 1, 'staff_access' => 1, 'user_access' => 1],
         'reports' => ['module_key' => 'reports', 'status' => 1, 'admin_access' => 1, 'staff_access' => 0, 'user_access' => 0],
-        'claims' => ['module_key' => 'claims', 'status' => 0, 'admin_access' => 1, 'staff_access' => 1, 'user_access' => 1],
+        'claims' => ['module_key' => 'claims', 'status' => 1, 'admin_access' => 1, 'staff_access' => 1, 'user_access' => 1],
     ];
+}
+
+function ensure_claims_module($conn)
+{
+    try {
+        $stmt = $conn->prepare("INSERT INTO tbl_modules (module_key, module_name, icon, sort_order, status, admin_access, staff_access, user_access) VALUES ('claims', 'Claims', 'fa-file-invoice', 11, 1, 1, 1, 1) ON DUPLICATE KEY UPDATE module_name = VALUES(module_name), icon = VALUES(icon), sort_order = VALUES(sort_order), status = VALUES(status), admin_access = VALUES(admin_access), staff_access = VALUES(staff_access), user_access = VALUES(user_access)");
+        $stmt->execute();
+    } catch (PDOException $e) {
+        // ignore module bootstrap failures
+    }
 }
 
 function module_allowed($module_key, $level)

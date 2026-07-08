@@ -43,7 +43,20 @@ $result = $stmt->fetchAll();
 
 foreach ($result as $row) {
 
-if ($row[3] == "") {
+if (!empty($row[5])) {
+?>
+<li>
+<a class="d-flex text-dark py-2" href="user?page=claim-detail&id=<?php echo $row[5]; ?>">
+<div class="flex-shrink-0 mx-3">
+<i class="fa fa-file-invoice text-primary"></i>
+</div>
+<div class="flex-grow-1 fs-sm pe-2">
+<div class=""><?php echo $row[2]; ?></div>
+</div>
+</a>
+</li>
+<?php
+} elseif ($row[3] == "") {
 ?>
 <li>
 <a class="d-flex text-dark py-2" href="user?page=notifications">
@@ -175,10 +188,22 @@ Menu
 <?php } ?>
 <?php if (module_allowed('claims', $level)) { ?>
 <li class="nav-main-item">
-<a class="nav-main-link" href="user?page=dashboard">
+<a class="nav-main-link nav-main-link-submenu <?php if (in_array($current_page, ['claims','pending_claims','approved_claims','rejected_claims','settled_claims','submit_claim','claim-detail','claim-messages'])) { print ' active ';} ?>" data-toggle="submenu" aria-haspopup="true" aria-expanded="false" href="javascript:void(0);">
 <i class="nav-main-link-icon fa fa-file-invoice"></i>
 <span class="nav-main-link-name">Claims</span>
 </a>
+<ul class="nav-main-submenu">
+<li class="nav-main-item">
+<a class="nav-main-link <?php if ($current_page == "submit_claim") { print ' active ';} ?>" href="user?page=submit_claim">
+<span class="nav-main-link-name">Submit Claim</span>
+</a>
+</li>
+<li class="nav-main-item">
+<a class="nav-main-link <?php if (in_array($current_page, ['claims','pending_claims','approved_claims','rejected_claims','settled_claims','claim-detail','claim-messages'])) { print ' active ';} ?>" href="user?page=claims">
+<span class="nav-main-link-name">Claim History</span>
+</a>
+</li>
+</ul>
 </li>
 <?php } ?>
 </ul>

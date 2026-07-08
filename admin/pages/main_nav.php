@@ -100,7 +100,7 @@ $current_page = $_GET['page'] ?? 'dashboard';
 <?php } ?>
 <?php if (module_allowed('claims', $level)) { ?>
 <li class="nav-main-item">
-<a class="nav-main-link" href="admin?page=dashboard">
+<a class="nav-main-link <?php if (in_array($current_page, ['claims','pending_claims','assigned_claims','approved_claims','rejected_claims','settled_claims','claim-detail','claim-messages'])) { print ' active ';} ?>" href="admin?page=claims">
 <i class="nav-main-link-icon fa fa-file-invoice"></i>
 <span class="nav-main-link-name">Claims</span>
 </a>

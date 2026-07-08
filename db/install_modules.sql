@@ -23,7 +23,7 @@ INSERT INTO `tbl_modules` (`module_key`, `module_name`, `icon`, `sort_order`, `s
 ('applications', 'Policyholders', 'fa-person', 8, 1, 1, 1, 1),
 ('tickets', 'Support Tickets', 'fa-file-lines', 9, 1, 1, 1, 1),
 ('reports', 'Reports', 'fa-chart-simple', 10, 1, 1, 0, 0),
-('claims', 'Claims', 'fa-file-invoice', 11, 0, 1, 1, 1)
+('claims', 'Claims', 'fa-file-invoice', 11, 1, 1, 1, 1)
 ON DUPLICATE KEY UPDATE module_name = VALUES(module_name);
 
 UPDATE `tbl_organization` SET `currency` = 'GHS', `country` = 'Ghana', `timezone` = 'Africa/Accra' WHERE `currency` IN ('Tsh', 'TZS', 'TSH') OR `country` = '' OR `timezone` = 'Africa/Dar_es_Salaam';

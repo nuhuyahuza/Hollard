@@ -84,7 +84,7 @@ $current_page = $_GET['page'] ?? 'dashboard';
 <?php } ?>
 <?php if (module_allowed('claims', $level)) { ?>
 <li class="nav-main-item">
-<a class="nav-main-link" href="staff?page=dashboard">
+<a class="nav-main-link <?php if (in_array($current_page, ['claims','pending_claims','assigned_claims','approved_claims','rejected_claims','settled_claims','claim-detail','claim-messages'])) { print ' active ';} ?>" href="staff?page=claims">
 <i class="nav-main-link-icon fa fa-file-invoice"></i>
 <span class="nav-main-link-name">Claims</span>
 </a>
@@ -130,7 +130,20 @@ $result = $stmt->fetchAll();
 
 foreach ($result as $row) {
 
-if ($row[3] == "") {
+if (!empty($row[5])) {
+?>
+<li>
+<a class="d-flex text-dark py-2" href="staff?page=claim-detail&id=<?php echo $row[5]; ?>">
+<div class="flex-shrink-0 mx-3">
+<i class="fa fa-file-invoice text-primary"></i>
+</div>
+<div class="flex-grow-1 fs-sm pe-2">
+<div class=""><?php echo $row[2]; ?></div>
+</div>
+</a>
+</li>
+<?php
+} elseif ($row[3] == "") {
 ?>
 <li>
 <a class="d-flex text-dark py-2" href="staff?page=notifications">
